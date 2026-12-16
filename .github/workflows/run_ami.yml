@@ -23,7 +23,7 @@ on:
       seed:
         description: Random seed
         type: string
-        default: "20261122"
+        default: "20261216"
   push:
     paths:
       - ".github/workflows/run_ami.yml"
@@ -49,7 +49,7 @@ jobs:
           AMI_ISLAND_TYPE: ${{ inputs.island_type || 'random' }}
           AMI_ELEMENTS: ${{ inputs.elements || '' }}
           AMI_MONSTER_NAME: ${{ inputs.monster_name || 'Bumbleler' }}
-          AMI_SEED: ${{ inputs.seed || '20261122' }}
+          AMI_SEED: ${{ inputs.seed || '20261216' }}
         shell: bash
         run: |
           python - <<'PY'
@@ -57,7 +57,7 @@ jobs:
           results=pathlib.Path('results')
           results.mkdir(exist_ok=True)
           mode=os.environ.get('AMI_MODE') or 'island'
-          seed=os.environ.get('AMI_SEED') or '20261122'
+          seed=os.environ.get('AMI_SEED') or '20261216'
           try:
               seed=str(int(seed))
           except ValueError:
