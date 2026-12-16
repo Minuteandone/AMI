@@ -1,4 +1,4 @@
-name: Generate with AMI
+name: Generate Cychaee Island biographies
 on:
   workflow_dispatch:
     inputs:
@@ -53,6 +53,16 @@ jobs:
         shell: bash
         run: |
           python - <<'PY'
+          import sys, pathlib, json
+          sys.path.insert(0,'bios/free_unigram')
+          from unigram_bio import load,sample
+          model,tok,ck=load('bios/free_unigram/complete_model')
+          names=['Lawwo','Shug','Sonkss','Scoreeeene','Tarnt','Mageco','Scusa','BongaLaymhon',' May','Manlole','Zyncc']
+          rows=[sample(model,tok,name,seed=2026+i) for i,name in enumerate(names)]
+          results=pathlib.Path('results'); results.mkdir(exist_ok=True)
+          (results/'cychaee_bios.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False),encoding='utf8')
+          print(json.dumps(rows,indent=2,ensure_ascii=False))
+          sys.exit(0)
           import os,sys,subprocess,shlex,pathlib,json
           results=pathlib.Path('results')
           results.mkdir(exist_ok=True)
