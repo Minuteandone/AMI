@@ -11,7 +11,7 @@ on:
         description: Main island type (ignored for other modes)
         type: choice
         options: [random, breeding, teleporting, zapping]
-        default: teleporting
+        default: random
       elements:
         description: Optional island elements, space-separated (e.g. Plant Cold Bone Fire)
         type: string
@@ -23,7 +23,7 @@ on:
       seed:
         description: Random seed
         type: string
-        default: "20261224"
+        default: "2026"
   push:
     paths:
       - ".github/workflows/run_ami.yml"
@@ -46,10 +46,10 @@ jobs:
       - name: Run AMI and save the result
         env:
           AMI_MODE: ${{ inputs.mode || 'island' }}
-          AMI_ISLAND_TYPE: ${{ inputs.island_type || 'teleporting' }}
+          AMI_ISLAND_TYPE: ${{ inputs.island_type || 'random' }}
           AMI_ELEMENTS: ${{ inputs.elements || '' }}
           AMI_MONSTER_NAME: ${{ inputs.monster_name || 'Bumbleler' }}
-          AMI_SEED: ${{ inputs.seed || '20261224' }}
+          AMI_SEED: ${{ inputs.seed || '2026' }}
         shell: bash
         run: |
           python - <<'PY'
@@ -57,7 +57,7 @@ jobs:
           results=pathlib.Path('results')
           results.mkdir(exist_ok=True)
           mode=os.environ.get('AMI_MODE') or 'island'
-          seed=os.environ.get('AMI_SEED') or '20261224'
+          seed=os.environ.get('AMI_SEED') or '2026'
           try:
               seed=str(int(seed))
           except ValueError:
