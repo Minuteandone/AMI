@@ -1,4 +1,4 @@
-name: Generate Firront Island biographies
+name: Generate with AMI
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +23,7 @@ on:
       seed:
         description: Random seed
         type: string
-        default: "20261216"
+        default: "20261223"
   push:
     paths:
       - ".github/workflows/run_ami.yml"
@@ -49,25 +49,15 @@ jobs:
           AMI_ISLAND_TYPE: ${{ inputs.island_type || 'random' }}
           AMI_ELEMENTS: ${{ inputs.elements || '' }}
           AMI_MONSTER_NAME: ${{ inputs.monster_name || 'Bumbleler' }}
-          AMI_SEED: ${{ inputs.seed || '20261216' }}
+          AMI_SEED: ${{ inputs.seed || '20261223' }}
         shell: bash
         run: |
           python - <<'PY'
-          import sys, pathlib, json
-          sys.path.insert(0,'bios/free_unigram')
-          from unigram_bio import load,sample
-          model,tok,ck=load('bios/free_unigram/complete_model')
-          names=['Rebrat','Laynar','Nimgleler','Xazchocxa','Stfurumr','Gardll','Ilooona']
-          rows=[sample(model,tok,name,seed=20261216+i) for i,name in enumerate(names)]
-          results=pathlib.Path('results'); results.mkdir(exist_ok=True)
-          (results/'firront_bios.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False),encoding='utf8')
-          print(json.dumps(rows,indent=2,ensure_ascii=False))
-          sys.exit(0)
           import os,sys,subprocess,shlex,pathlib,json
           results=pathlib.Path('results')
           results.mkdir(exist_ok=True)
           mode=os.environ.get('AMI_MODE') or 'island'
-          seed=os.environ.get('AMI_SEED') or '20261216'
+          seed=os.environ.get('AMI_SEED') or '20261223'
           try:
               seed=str(int(seed))
           except ValueError:
